@@ -1,0 +1,11 @@
+Customer Name,Email,Postcode,Phone,Date Added
+Acme Widgets Ltd,a@acme.example,AB1 2DE,,01/02/2024
+ACME Widgets Limited,a@acme.example,AB1 2DE,0123,2024-02-01
+Brook & Sons,b@brook.example,12345,,03/03/2024
+Brook and Sons,b@brook,,,03/04/2024
+Carter Plc,c@carter.example,CD2 3EF,,05/06/2024
+Delta Supplies,not-an-email,EF3 4GH,,07/08/2024
+Echo Ltd,e@echo.example,GH4 5JL,,09/10/2024
+Echo Ltd,e@echo.example,GH4 5JL,,09/10/2024
+Foxtrot ,f@fox.example,JK5 6LN,,11/12/2024
+Golf,,LM6 7NP,,

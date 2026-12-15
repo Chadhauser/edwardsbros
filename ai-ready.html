@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free AI-ready check for your business data | Edwards Bros</title>
+<meta name="description" content="Is your business ready to use AI safely? Drop in one spreadsheet and answer ten questions. Your file is checked in your own browser and never leaves your computer. Free score and your top three fixes in two minutes.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://www.edwardsbros.co.uk/ai-ready.html">
+<meta name="theme-color" content="#1C3A34">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Public+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+.drop{max-width:40rem;border:2px dashed var(--line);background:var(--tint);padding:1.6rem 1.4rem;text-align:center;cursor:pointer}
+.drop.is-over{border-color:var(--gold-ink);background:var(--tint-2)}
+.drop p{margin:.3rem 0;color:var(--ink-soft);font-size:.9375rem}
+.drop strong{color:var(--ground)}
+.drop input{position:absolute;left:-9999px}
+.qs{max-width:44rem;border-top:2px solid var(--gold);margin:0;padding:0;list-style:none;counter-reset:q}
+.qs li{padding:1rem 0;border-bottom:1px solid var(--line);counter-increment:q}
+.qs .qt{margin:0 0 .6rem;font-size:1rem}
+.qs .qt::before{content:counter(q) ". ";font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--gold-ink)}
+.opts{display:flex;flex-wrap:wrap;gap:.4rem}
+.opts label{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);padding:.4rem .75rem;font-size:.9rem;cursor:pointer;background:var(--paper)}
+.opts input{accent-color:var(--ground)}
+.opts label:has(input:checked){border-color:var(--ground);background:var(--tint)}
+.go{font-family:"IBM Plex Mono",monospace;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;padding:.95rem 1.6rem;border:0;background:var(--ground);color:var(--on-dark);cursor:pointer;margin-top:1.6rem}
+.go:hover{background:var(--ground-2)}
+.score{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin:0 0 .4rem}
+.score__n{font-family:"Newsreader",Georgia,serif;font-size:3.4rem;font-weight:600;line-height:1;color:var(--ground);font-variant-numeric:tabular-nums}
+.score__band{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink)}
+.fixes{margin:.6rem 0 0;padding-left:1.2rem}
+.fixes li{margin-bottom:.55rem}
+.fixes li::marker{color:var(--gold-ink);font-weight:600}
+#result{max-width:44rem}
+#file-status{margin-top:.8rem;font-size:.9375rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="register">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Edwards Bros (Spaldwick) Ltd — home">
+      <span class="logo__mark" role="img" aria-label="Edwards Bros mark"></span>
+      <span class="logo__type"><span class="logo__name">Edwards Bros</span><span class="logo__sub">Spaldwick · Est. 1958</span></span>
+    </a>
+    <a class="mono" href="/data.html">Data services</a>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="mono" style="color:var(--gold-ink);display:block;margin-bottom:1.5rem">Free check · Edwards Bros</span>
+    <h1>Is your business ready for AI? <em>Find out in two minutes.</em></h1>
+    <p class="hero__lede">AI tools give wrong answers on messy data, and they bring new tricks: fake voices asking for payments, staff pasting client details into chatbots, hidden instructions in emails. Drop in one spreadsheet and answer ten questions. You get a score and your top three fixes.</p>
+    <div class="hero__facts">
+      <span class="mono">Your file never leaves your computer</span>
+      <span class="mono">No sign-up</span>
+      <span class="mono">Free</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="mono">Step 1 of 2 · optional</span>
+      <h2>Drop in one spreadsheet</h2>
+      <p>Customers, suppliers or products: a CSV or Excel file. It is read by your own browser on this page. Nothing is uploaded, sent or stored. Skip this step if you only want the AI questions.</p>
+    </div>
+    <label class="drop" id="drop" for="file">
+      <input type="file" id="file" accept=".csv,.txt,.xlsx,.xls">
+      <p><strong>Choose a file</strong> or drag it here</p>
+      <p>CSV or Excel, first sheet, with a heading row</p>
+    </label>
+    <div id="file-status" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="mono">Step 2 of 2</span>
+      <h2>Ten questions</h2>
+      <p>Answer for the business as it is today. "Not sure" counts as a no: if nobody knows, nobody is checking.</p>
+    </div>
+    <form id="qform">
+      <ol class="qs" id="qs"></ol>
+      <button class="go" type="submit">Show my score</button>
+    </form>
+    <div id="result" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="mono">If you want it fixed</span>
+      <h2>The AI-ready package, fixed price</h2>
+      <p>One job, three parts, priced before anything starts and never by the hour.</p>
+    </div>
+    <div class="parcels">
+      <div class="parcel">
+        <span class="mono parcel__label">Part 1</span>
+        <h3>Clean the data</h3>
+        <p>One business file cleaned: duplicates merged, gaps filled, formats fixed, with a before-and-after count of every record and a full change log.</p>
+      </div>
+      <div class="parcel">
+        <span class="mono parcel__label">Part 2</span>
+        <h3>Set up one AI use</h3>
+        <p>One job AI does well on that clean data, such as answering stock or customer questions, set up on a business account you control.</p>
+      </div>
+      <div class="parcel">
+        <span class="mono parcel__label">Part 3</span>
+        <h3>Make it safe</h3>
+        <p>A one-page AI rule for staff, a call-back rule for changed bank details and urgent payment requests, and any AI assistant tested with harmless trick emails that carry hidden instructions.</p>
+      </div>
+    </div>
+    <p class="mono" style="margin-top:1.4rem;color:var(--ground)">From £2,500 · up to 5,000 records · about two weeks</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">Edwards Bros (Spaldwick) Ltd · Registered in England &amp; Wales no. 00598511 · ICO ZA900683</span>
+    <span class="mono"><a href="/privacy.html">Privacy notice</a></span>
+  </div>
+<nav class="estate-links" aria-label="Other sites from Edwards Bros" style="font-size:.85rem;line-height:1.5;opacity:.85;margin-top:1rem"><!--estate-links-->Also from Edwards Bros (Spaldwick) Ltd: <a href="https://complysimple.co.uk/" rel="noopener">ComplySimple</a> &middot; <a href="https://financeclearly.com/" rel="noopener">Finance Clearly</a> &middot; <a href="https://www.quickchecktools.com/" rel="noopener">QuickCheckTools</a> &middot; <a href="https://theedgeletter.com/" rel="noopener">The Edge Letter</a> &middot; <a href="https://calweave.app/" rel="noopener">CalWeave</a> &middot; <a href="https://granton.finance/" rel="noopener">Granton Finance</a> &middot; <a href="https://passcyber.co.uk/" rel="noopener">PassCyber</a></nav>
+</footer>
+
+<script src="/ai-ready.js"></script>
+<script>
+(function () {
+  var A = window.AIReady;
+  var profileResult = null;
+  var fileName = '';
+  var status = document.getElementById('file-status');
+  var drop = document.getElementById('drop');
+  var fileInput = document.getElementById('file');
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function fmt(n) { return Number(n).toLocaleString('en-GB'); }
+
+  // questions
+  var qs = document.getElementById('qs');
+  A.QUESTIONS.forEach(function (q) {
+    var li = el('li');
+    li.appendChild(el('p', 'qt', q.q));
+    var opts = el('div', 'opts');
+    var choices = [['yes', 'Yes'], ['no', 'No'], ['unsure', 'Not sure']];
+    if (q.na) choices.push(['na', 'We don’t use one']);
+    choices.forEach(function (c) {
+      var lab = el('label');
+      var inp = document.createElement('input');
+      inp.type = 'radio'; inp.name = q.id; inp.value = c[0];
+      lab.appendChild(inp); lab.appendChild(document.createTextNode(c[1]));
+      opts.appendChild(lab);
+    });
+    li.appendChild(opts);
+    qs.appendChild(li);
+  });
+
+  // file reading, all local
+  var XLSX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+  function loadXlsx(cb) {
+    if (window.XLSX) return cb();
+    var s = document.createElement('script');
+    s.src = XLSX_URL; s.onload = cb;
+    s.onerror = function () { status.textContent = 'Could not open Excel files just now. Save the sheet as CSV and try again.'; };
+    document.head.appendChild(s);
+  }
+  function showProfile(p) {
+    status.textContent = '';
+    if (!p.ok) { status.appendChild(el('p', 'checker__msg', p.message)); profileResult = null; return; }
+    profileResult = p;
+    var dups = Math.max(p.exactDuplicates, p.likelyDuplicates);
+    var lines = [
+      fmt(p.rows) + ' records read from ' + fileName + ' (' + p.columns + ' columns). Data score ' + p.score + '/100.',
+      dups ? fmt(dups) + ' likely duplicate records' + (p.duplicateExamples[0] ? ', e.g. ' + p.duplicateExamples[0] : '') : 'No duplicates found' + (p.nameColumn ? '' : ' (no name column to compare)'),
+      p.blankPct + '% of cells empty' + (p.gappyColumns[0] ? ', worst "' + p.gappyColumns[0].name + '" at ' + p.gappyColumns[0].blankPct + '%' : ''),
+    ];
+    if (p.emailsChecked) lines.push(fmt(p.emailsInvalid) + ' of ' + fmt(p.emailsChecked) + ' email addresses look wrong');
+    if (p.postcodesChecked) lines.push(fmt(p.postcodesInvalid) + ' of ' + fmt(p.postcodesChecked) + ' postcodes are not a valid UK format');
+    if (p.mixedDateColumns.length) lines.push('Dates in mixed formats: ' + p.mixedDateColumns.join(', '));
+    var ul = el('ul', 'fixes');
+    lines.slice(1).forEach(function (l) { ul.appendChild(el('li', null, l)); });
+    status.appendChild(el('p', 'checker__sum', lines[0]));
+    status.appendChild(ul);
+  }
+  function handle(file) {
+    if (!file) return;
+    fileName = file.name;
+    status.textContent = 'Reading ' + file.name + '…';
+    var isXl = /\.xlsx?$/i.test(file.name);
+    var r = new FileReader();
+    r.onerror = function () { status.textContent = 'That file could not be read. Try saving it as CSV.'; };
+    if (isXl) {
+      r.onload = function () {
+        loadXlsx(function () {
+          try {
+            var wb = XLSX.read(new Uint8Array(r.result), { type: 'array' });
+            var rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: '' });
+            showProfile(A.profile(rows));
+          } catch (e) { status.textContent = 'That Excel file could not be read. Try saving it as CSV.'; }
+        });
+      };
+      r.readAsArrayBuffer(file);
+    } else {
+      r.onload = function () { showProfile(A.profile(A.parseCSV(String(r.result)))); };
+      r.readAsText(file);
+    }
+  }
+  fileInput.addEventListener('change', function () { handle(fileInput.files[0]); });
+  ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('is-over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('is-over'); }); });
+  drop.addEventListener('drop', function (e) { if (e.dataTransfer.files[0]) handle(e.dataTransfer.files[0]); });
+
+  // result
+  var out = document.getElementById('result');
+  document.getElementById('qform').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var answers = {};
+    A.QUESTIONS.forEach(function (q) {
+      var c = document.querySelector('input[name="' + q.id + '"]:checked');
+      if (c) answers[q.id] = c.value;
+    });
+    out.textContent = '';
+    var res = A.combine(profileResult, answers);
+    if (res.overall == null) {
+      out.appendChild(el('p', 'checker__msg', 'Answer at least one question, or drop in a file, to get a score.'));
+      return;
+    }
+    var box = el('div');
+    box.style.marginTop = '2rem';
+    var s = el('div', 'score');
+    s.appendChild(el('span', 'score__n', res.overall + '/100'));
+    s.appendChild(el('span', 'score__band', res.band));
+    box.appendChild(s);
+    var parts = [];
+    if (res.dataScore != null) parts.push('data ' + res.dataScore + '/100');
+    if (res.aiScore != null) parts.push('AI safety ' + res.aiScore + '/100 from ' + res.answered + ' of 10 answers');
+    box.appendChild(el('p', 'mono', parts.join(' · ')));
+    if (res.topFixes.length) {
+      box.appendChild(el('h3', null, 'Your top ' + res.topFixes.length + ' fix' + (res.topFixes.length === 1 ? '' : 'es')));
+      var ol = el('ol', 'fixes');
+      res.topFixes.forEach(function (f) { ol.appendChild(el('li', null, f)); });
+      box.appendChild(ol);
+    }
+    out.appendChild(box);
+
+    var cta = el('div', 'cta');
+    cta.appendChild(el('span', 'mono', 'Fixed price, no call needed'));
+    cta.appendChild(el('h2', null, res.allFixes > 3 ? 'There are ' + res.allFixes + ' fixes in all. We can do them for you.' : 'Want these fixed for a fixed price?'));
+    cta.appendChild(el('p', null, 'Email us your score and we will reply with a written fixed price within one working day. Your file stays with you until you decide.'));
+    var body = 'My AI-ready score: ' + res.overall + '/100 (' + parts.join(', ') + ').\n\nTop fixes:\n' + res.topFixes.map(function (f, i) { return (i + 1) + '. ' + f; }).join('\n') + '\n\nPlease send me a fixed price.';
+    var p = el('p'); var a = el('a', null, 'Email my score to peter@edwardsbros.co.uk');
+    a.href = 'mailto:peter@edwardsbros.co.uk?subject=' + encodeURIComponent('AI-ready check: ' + res.overall + '/100') + '&body=' + encodeURIComponent(body);
+    p.appendChild(a); cta.appendChild(p);
+    out.appendChild(cta);
+    out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+</script>
+</body>
+</html>
