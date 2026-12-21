@@ -2,7 +2,7 @@
 > A long-established family company (England & Wales, no. 00598511) based in Cambridgeshire. Today it operates a group of commercial brands: Granton Finance (commercial finance broking, FIBA member FIB42279), PassCyber (Cyber Essentials certification support), CalWeave (Google Workspace add-on), publishing, and land interests.
 
 ## Our brands
-- [Granton Finance](https://granton.finance): commercial finance arranged by a chartered accountant — MBOs, acquisitions, bridging, invoice finance
+- [Granton Finance](https://granton.finance): commercial finance arranged by a chartered management accountant — MBOs, acquisitions, bridging, invoice finance
 - [PassCyber](https://passcyber.co.uk): fixed-price Cyber Essentials certification support
 - [CalWeave](https://calweave.app): Google Calendar ↔ Sheets sync add-on
 - [Insights](https://edwardsbros.co.uk/insights): guides on business finance, compliance and succession
