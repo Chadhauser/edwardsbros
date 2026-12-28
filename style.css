@@ -102,6 +102,11 @@ a.parcel:hover::before,a.parcel:focus-visible::before{transform:scaleY(1)}
 .parcel__go{font-family:"IBM Plex Mono",monospace;font-size:.6875rem;letter-spacing:.15em;text-transform:uppercase;font-weight:500;color:var(--ground);text-decoration:none;white-space:nowrap}
 a.parcel__go:hover{text-decoration:underline}
 
+.parcels--pairs{grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr))}
+.lead{padding-bottom:0}
+.lead .section__head{margin-bottom:0}
+.section__head a.lead__go{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;padding:.95rem 1.6rem;background:var(--ground);color:var(--on-dark);text-decoration:none;margin-top:1.2rem}
+.section__head a.lead__go:hover{background:var(--ground-2)}
 /* tiers below the trading grid */
 .tier{margin-top:3rem}
 .tier__label{display:block;color:var(--ground);padding-bottom:.6rem;border-bottom:2px solid var(--gold);margin-bottom:0}
